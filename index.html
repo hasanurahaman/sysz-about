@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about SysZ - an indie, AI-powered platform offering free, ad-free utility tools with a sleek modern UI. Built by a single developer with AI assistance.">
+    <title>About — SysZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --bg-color: #ffffff;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 24px;
+            padding: 48px;
+            margin-bottom: 48px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 56px;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .section-content {
+            font-size: 17px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .section-content p {
+            margin-bottom: 16px;
+        }
+
+        /* Vision List */
+        .vision-list {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .vision-list li {
+            padding: 16px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 17px;
+            color: var(--text-secondary);
+            transition: transform 0.2s ease;
+        }
+
+        .vision-list li:hover {
+            transform: translateX(4px);
+        }
+
+        .vision-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .feature-description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .feature-list li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Mission Card */
+        .mission-card {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.05) 0%, rgba(0, 242, 254, 0.05) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .mission-card p {
+            font-size: 20px;
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.7;
+        }
+
+        /* Support Section */
+        .support-card {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.05) 0%, rgba(245, 87, 108, 0.05) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(240, 147, 251, 0.2);
+            margin: 32px 0;
+        }
+
+        .support-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .support-list li {
+            padding: 12px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 17px;
+            color: var(--text-secondary);
+        }
+
+        .support-list li::before {
+            content: '♥';
+            position: absolute;
+            left: 0;
+            color: #f5576c;
+            font-size: 20px;
+        }
+
+        /* Contact Section */
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .contact-email {
+            display: inline-block;
+            font-size: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 16px 32px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+        }
+
+        .contact-email:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .tagline {
+                font-size: 18px;
+            }
+
+            .hero {
+                padding: 32px 24px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-card p {
+                font-size: 18px;
+            }
+
+            .contact-email {
+                font-size: 18px;
+                padding: 14px 24px;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">SysZ</div>
+            <p class="tagline">Modern, Free, AI-Powered Utility Tools</p>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>About SysZ</h1>
+            <p class="hero-description">
+                SysZ is an independent, AI-powered platform offering modern, clean, and completely free utility tools for everyone. Our goal is to simplify everyday tasks through a beautifully designed, fast, and ad-free experience.
+            </p>
+            <p class="hero-description">
+                SysZ is built by a one-person indie developer with the support of AI technology. Despite being a solo project, SysZ aims to deliver tools that match or exceed the quality of bigger software companies—without charging users anything.
+            </p>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="section">
+            <h2 class="section-title">Our Vision</h2>
+            <div class="section-content">
+                <p>To build a universal hub of useful, high-quality tools that:</p>
+                <ul class="vision-list">
+                    <li>Are completely free to use</li>
+                    <li>Have a clean, modern, ad-free UI</li>
+                    <li>Are powered by AI to reduce development time</li>
+                    <li>Are constantly improving through user feedback</li>
+                    <li>Live under one domain with many sub-tools</li>
+                    <li>Make life easier for developers, creators, students, and professionals worldwide</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- What Makes SysZ Unique -->
+        <section class="section">
+            <h2 class="section-title">What Makes SysZ Unique?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3 class="feature-title">100% Free Tools</h3>
+                    <p class="feature-description">
+                        No subscriptions. No ads. Just pure, accessible tools for everyone.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Sleek & Minimal UI</h3>
+                    <p class="feature-description">
+                        Clean design inspired by modern productivity tools that you'll love to use.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">User-Driven Features</h3>
+                    <p class="feature-description">Users can:</p>
+                    <ul class="feature-list">
+                        <li>Request features for any tool</li>
+                        <li>Suggest new tools they want</li>
+                        <li>Support us through optional donations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">Built with AI</h3>
+                    <p class="feature-description">
+                        SysZ leverages AI platforms such as ChatGPT, Claude, Figma AI, Copilot, and Google Antigravity to accelerate development.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Indie but Ambitious</h3>
+                    <p class="feature-description">
+                        SysZ is designed to scale—adding new tools regularly and improving existing ones.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="section">
+            <h2 class="section-title">Our Mission</h2>
+            <div class="mission-card">
+                <p>To build a powerful, trustworthy, and ever-growing suite of tools that remain free forever.</p>
+            </div>
+        </section>
+
+        <!-- Support Section -->
+        <section class="section">
+            <h2 class="section-title">Support SysZ</h2>
+            <div class="support-card">
+                <div class="section-content">
+                    <p>If you love SysZ and want to help:</p>
+                    <ul class="support-list">
+                        <li>You can donate</li>
+                        <li>Share the platform with others</li>
+                        <li>Suggest new tools or features</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Your support helps keep SysZ free and improving.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-card">
+                <p class="section-content">We'd love to hear your feedback or suggestions.</p>
+                <a href="mailto:support@sysz.me" class="contact-email">support@sysz.me</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">
+                Made with passion by an indie developer • Powered by <span class="footer-gradient">AI</span>
+            </p>
+            <p class="footer-text" style="margin-top: 8px;">
+                © 2025 SysZ. All rights reserved.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
